@@ -51,8 +51,18 @@ public final class BatteryHubManager {
         self.rules = SharedKeychainStore.shared.loadNotificationRules()
         if let snap = SharedKeychainStore.shared.loadSnapshot() {
             // Drop any stray unpaired nearby BLE AirPods picked up from neighbors
-            let cleaned = snap.devices.filter { !($0.id.hasPrefix("ble-airpods-") && $0.source == .airPodsBLE) }
-            self.devices = SyncEngine.deduplicate(cleaned)
+            var cleaned = snap.devices.filter { !($0.id.hasPrefix("ble-airpods-") && $0.source == .airPodsBLE) }
+            // One-time cleanup of previously auto-added stranger BLE peripherals (v1.2.1)
+            let strayPurgeKey = "voltgrid_purged_stray_ble_v2"
+            if !UserDefaults.standard.bool(forKey: strayPurgeKey) {
+                cleaned.removeAll { $0.source == .coreBluetoothBLE && $0.id.hasPrefix("ble-") }
+                UserDefaults.standard.set(true, forKey: strayPurgeKey)
+                let deduped = SyncEngine.deduplicate(cleaned)
+                self.devices = deduped
+                SharedKeychainStore.shared.saveSnapshot(VoltGridSnapshot(updatedAt: Date(), devices: deduped, sortMode: sortMode))
+            } else {
+                self.devices = SyncEngine.deduplicate(cleaned)
+            }
         }
     }
 
@@ -92,6 +102,18 @@ public final class BatteryHubManager {
                     }
                     #endif
                     guard matchedPaired else { return }
+                } else if bleDevice.source == .coreBluetoothBLE {
+                    // Only ingest standard BLE devices that are explicitly tracked, OS-connected, or match an already-known device.
+                    let uuidStr = bleDevice.id.hasPrefix("ble-") ? String(bleDevice.id.dropFirst(4)) : ""
+                    let alreadyInList = self.devices.contains { $0.id == bleDevice.id }
+                    let explicitlyTracked = !uuidStr.isEmpty && CoreBluetoothCollector.shared.isExplicitlyTracked(uuidString: uuidStr)
+                    let osConnected = !uuidStr.isEmpty && CoreBluetoothCollector.shared.isOSConnected(uuidString: uuidStr)
+                    let targetLower = bleDevice.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+                    let matchesKnownName = self.devices.contains {
+                        ($0.category == .iPhone || $0.category == .iPad || $0.category == .bluetooth || $0.category == .appleAccessory) &&
+                        $0.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == targetLower
+                    }
+                    guard alreadyInList || explicitlyTracked || osConnected || matchesKnownName else { return }
                 }
                 self.ingestDevices([bleDevice], triggerSync: false)
             }
@@ -511,6 +533,9 @@ public final class BatteryHubManager {
     }
 
     public func deleteDevice(id: String) {
+        if id.hasPrefix("ble-") {
+            CoreBluetoothCollector.shared.forgetTrackedPeripheral(uuidString: String(id.dropFirst(4)))
+        }
         devices.removeAll { $0.id == id }
         rules.removeAll { $0.deviceID == id }
         SharedKeychainStore.shared.saveNotificationRules(rules)

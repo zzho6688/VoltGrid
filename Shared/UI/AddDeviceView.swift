@@ -85,7 +85,7 @@ public struct AddDeviceView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(item.name)
                                     .font(.subheadline.weight(.medium))
-                                Text("信号 \(item.rssi) dBm" + (item.batteryLevel.map { " · 电量 \($0)%" } ?? " · 读取中"))
+                                Text("信号 \(item.rssi) dBm" + (item.batteryLevel.map { " · 电量 \($0)%" } ?? " · 点击「追踪」后读取"))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }

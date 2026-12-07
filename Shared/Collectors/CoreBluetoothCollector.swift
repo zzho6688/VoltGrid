@@ -21,7 +21,8 @@ public final class CoreBluetoothCollector: NSObject, CBCentralManagerDelegate, C
 
     private static let batteryServiceUUID = CBUUID(string: "180F")
     private static let batteryLevelCharUUID = CBUUID(string: "2A19")
-    private static let persistedTrackedKey = "voltgrid_tracked_ble_uuids_v1"
+    private static let persistedTrackedKey = "voltgrid_tracked_ble_uuids_v2"
+    private static let legacyTrackedKey = "voltgrid_tracked_ble_uuids_v1"
 
     private var central: CBCentralManager?
     private var activePeripherals: [UUID: CBPeripheral] = [:]
@@ -39,6 +40,7 @@ public final class CoreBluetoothCollector: NSObject, CBCentralManagerDelegate, C
 
     private override init() {
         super.init()
+        UserDefaults.standard.removeObject(forKey: Self.legacyTrackedKey)
         if let saved = UserDefaults.standard.stringArray(forKey: Self.persistedTrackedKey) {
             self.trackedPeripheralIDs = Set(saved.compactMap(UUID.init(uuidString:)))
         }
@@ -68,6 +70,34 @@ public final class CoreBluetoothCollector: NSObject, CBCentralManagerDelegate, C
                     self.persistTrackedIDs()
                 }
             }
+        }
+    }
+
+    public func isExplicitlyTracked(uuidString: String) -> Bool {
+        guard let uuid = UUID(uuidString: uuidString) else { return false }
+        return queue.sync { trackedPeripheralIDs.contains(uuid) }
+    }
+
+    public func isOSConnected(uuidString: String) -> Bool {
+        guard let uuid = UUID(uuidString: uuidString) else { return false }
+        return queue.sync {
+            guard let central = self.central, central.state == .poweredOn else { return false }
+            let connected = central.retrieveConnectedPeripherals(withServices: [Self.batteryServiceUUID])
+            return connected.contains { $0.identifier == uuid }
+        }
+    }
+
+    public func forgetTrackedPeripheral(uuidString: String) {
+        guard let uuid = UUID(uuidString: uuidString) else { return }
+        queue.async {
+            if self.trackedPeripheralIDs.remove(uuid) != nil {
+                self.persistTrackedIDs()
+            }
+            if let p = self.activePeripherals[uuid], p.state == .connected || p.state == .connecting {
+                self.central?.cancelPeripheralConnection(p)
+            }
+            self.discoveredMap.removeValue(forKey: uuidString)
+            self.notifyDiscoveredList()
         }
     }
 
@@ -214,9 +244,11 @@ public final class CoreBluetoothCollector: NSObject, CBCentralManagerDelegate, C
         }()
 
         let idStr = peripheral.identifier.uuidString
-        activePeripherals[peripheral.identifier] = peripheral
 
+        // Surface nearby 0x180F peripherals in the manual scan list only;
+        // NEVER auto-connect to unknown peripherals during background scans (avoids macOS pairing prompts & stray devices).
         if hasBatterySvc || isTracked || (matchesKnownName && !recentlyFailedNoBattery) {
+            activePeripherals[peripheral.identifier] = peripheral
             let disc = DiscoveredBLEDevice(
                 id: idStr,
                 name: name,
@@ -230,7 +262,8 @@ public final class CoreBluetoothCollector: NSObject, CBCentralManagerDelegate, C
             discoveredMap[idStr] = disc
             notifyDiscoveredList()
 
-            if peripheral.state == .disconnected {
+            let shouldAutoConnect = isTracked || (matchesKnownName && !recentlyFailedNoBattery)
+            if shouldAutoConnect && peripheral.state == .disconnected {
                 peripheral.delegate = self
                 central.connect(peripheral, options: nil)
             }
@@ -282,11 +315,7 @@ public final class CoreBluetoothCollector: NSObject, CBCentralManagerDelegate, C
         let idStr = peripheral.identifier.uuidString
         let name = peripheral.name ?? discoveredMap[idStr]?.name ?? "蓝牙设备"
 
-        // Persist this peripheral UUID so future app restarts automatically reconnect & poll it
         probedNoBatteryIDs.removeValue(forKey: peripheral.identifier)
-        if trackedPeripheralIDs.insert(peripheral.identifier).inserted {
-            persistTrackedIDs()
-        }
 
         let disc = DiscoveredBLEDevice(
             id: idStr,
