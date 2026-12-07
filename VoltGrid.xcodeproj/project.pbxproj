@@ -1,0 +1,912 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		8382CB6528718533E7F7D33D /* BatteryDevice.swift */ = {isa = PBXBuildFile; fileRef = 222777AED2BEE7DFC7E0792E /* BatteryDevice.swift */; };
+		25CE4680FB3A26811853D718 /* NotificationRule.swift */ = {isa = PBXBuildFile; fileRef = 9EB20E8A23130B1C3485D368 /* NotificationRule.swift */; };
+		85BA1388472D0CF266B23D09 /* SyncConfig.swift */ = {isa = PBXBuildFile; fileRef = 894C3931F354E3D16DEBC724 /* SyncConfig.swift */; };
+		AED1D50CA9ADB3880C414356 /* SharedKeychainStore.swift */ = {isa = PBXBuildFile; fileRef = 5326B5ABEAEA1B9FCCC96E5E /* SharedKeychainStore.swift */; };
+		B4EB31348D0174B494A9961D /* LANDiscoveryClient.swift */ = {isa = PBXBuildFile; fileRef = EDB0C69E9A82585A73765D54 /* LANDiscoveryClient.swift */; };
+		FA4732DCF034EBF6E3BB40EF /* SyncEngine.swift */ = {isa = PBXBuildFile; fileRef = F363E29C2964BFB0783C0F39 /* SyncEngine.swift */; };
+		EDB5B7218E84DAD34172EE85 /* VoltGridIntents.swift */ = {isa = PBXBuildFile; fileRef = 8811649041655F4C231E8E3E /* VoltGridIntents.swift */; };
+		885B2797C59088CDC9D22D2D /* Theme.swift */ = {isa = PBXBuildFile; fileRef = 9F052F7C2835CF0035473766 /* Theme.swift */; };
+		203ED11D0179B505A4AA18A3 /* HistoryStore.swift */ = {isa = PBXBuildFile; fileRef = 8E0794062947CB0C0F9BC2DB /* HistoryStore.swift */; };
+		22087E70D4D17A42DC3E58E1 /* CoreBluetoothCollector.swift */ = {isa = PBXBuildFile; fileRef = 6810265A216941B6E7DD1539 /* CoreBluetoothCollector.swift */; };
+		C47AC1E0B461D7BDC11CEB70 /* NotificationEngine.swift */ = {isa = PBXBuildFile; fileRef = C7F88E2327FCFCB07481A1E8 /* NotificationEngine.swift */; };
+		247405A69790E3CEDC27E332 /* BatteryHubManager.swift */ = {isa = PBXBuildFile; fileRef = 2C7C088EA0738002F519380E /* BatteryHubManager.swift */; };
+		5D540BFD39E03CB1B7DC621E /* DashboardView.swift */ = {isa = PBXBuildFile; fileRef = 76DFE56E9CBE936218D036BD /* DashboardView.swift */; };
+		71909624946FC646BF5AA912 /* DeviceDetailView.swift */ = {isa = PBXBuildFile; fileRef = DA30DCBFEE85D2A087A733B7 /* DeviceDetailView.swift */; };
+		4ADC7938924E211886351419 /* NotificationRulesView.swift */ = {isa = PBXBuildFile; fileRef = 0001F11BCF0DD82328FE7CEE /* NotificationRulesView.swift */; };
+		ABFD3F43A6B7037AB3237E8D /* AddDeviceView.swift */ = {isa = PBXBuildFile; fileRef = 0286B2749101408331F02B23 /* AddDeviceView.swift */; };
+		643B614387E5AF8F690C4178 /* SettingsView.swift */ = {isa = PBXBuildFile; fileRef = F4715B3AED93A1ED137CFA4A /* SettingsView.swift */; };
+		4FADBAD23B98EAC2DDCB296D /* LANHubServer.swift */ = {isa = PBXBuildFile; fileRef = 03AF479DB7B518911F0C25B0 /* LANHubServer.swift */; };
+		AE7232F6BF13E1F025D565B7 /* MacPowerCollector.swift */ = {isa = PBXBuildFile; fileRef = DC87DC1E93E41E172E10F4D6 /* MacPowerCollector.swift */; };
+		855DFF712B84E85C53C28483 /* MacHIDCollector.swift */ = {isa = PBXBuildFile; fileRef = FE233A66D0B14C703CF76634 /* MacHIDCollector.swift */; };
+		CFA67496CE38EBB56DD8D355 /* MacSPBluetoothCollector.swift */ = {isa = PBXBuildFile; fileRef = 69515E7F87F0FAD4CE86B64D /* MacSPBluetoothCollector.swift */; };
+		7B45E57CF6F4CB01E9E082ED /* MacMobileDeviceCollector.swift */ = {isa = PBXBuildFile; fileRef = A6EBEE4EF870D876625E7586 /* MacMobileDeviceCollector.swift */; };
+		05657A15358C545855FA1099 /* VoltGridMacApp.swift */ = {isa = PBXBuildFile; fileRef = 27B19CA0F7C318B4A950C291 /* VoltGridMacApp.swift */; };
+		A2EDD1633B478C7E77D5BC98 /* MenuBarPopoverView.swift */ = {isa = PBXBuildFile; fileRef = 43A5010A33EA3509FC4E3546 /* MenuBarPopoverView.swift */; };
+		157F77998AF520935C57A7D6 /* BatteryDevice.swift */ = {isa = PBXBuildFile; fileRef = 222777AED2BEE7DFC7E0792E /* BatteryDevice.swift */; };
+		14B9802316B66DCC7D670271 /* NotificationRule.swift */ = {isa = PBXBuildFile; fileRef = 9EB20E8A23130B1C3485D368 /* NotificationRule.swift */; };
+		8514F08F2F1E1C2FCDF60766 /* SyncConfig.swift */ = {isa = PBXBuildFile; fileRef = 894C3931F354E3D16DEBC724 /* SyncConfig.swift */; };
+		2CE4181B769068679B694CEA /* SharedKeychainStore.swift */ = {isa = PBXBuildFile; fileRef = 5326B5ABEAEA1B9FCCC96E5E /* SharedKeychainStore.swift */; };
+		E28785D1F524B383CF9AE475 /* LANDiscoveryClient.swift */ = {isa = PBXBuildFile; fileRef = EDB0C69E9A82585A73765D54 /* LANDiscoveryClient.swift */; };
+		26D55743FEAF4CBEC1724DD1 /* SyncEngine.swift */ = {isa = PBXBuildFile; fileRef = F363E29C2964BFB0783C0F39 /* SyncEngine.swift */; };
+		C883DF3674C7FF0495CACF9C /* VoltGridIntents.swift */ = {isa = PBXBuildFile; fileRef = 8811649041655F4C231E8E3E /* VoltGridIntents.swift */; };
+		C57E1CBF6523FA4BA4C169C9 /* Theme.swift */ = {isa = PBXBuildFile; fileRef = 9F052F7C2835CF0035473766 /* Theme.swift */; };
+		CD729F4DD88139EE86BC917F /* WidgetDataLoader.swift */ = {isa = PBXBuildFile; fileRef = 6966189F1CA0EB81303C7DC0 /* WidgetDataLoader.swift */; };
+		6A4731D5EBE23EB243E75042 /* VoltGridWidgets.swift */ = {isa = PBXBuildFile; fileRef = 41BE1AC03F422046EB2DF561 /* VoltGridWidgets.swift */; };
+		66D71A93FFF54DB0F9778284 /* BatteryDevice.swift */ = {isa = PBXBuildFile; fileRef = 222777AED2BEE7DFC7E0792E /* BatteryDevice.swift */; };
+		69CCED7F0CE73E6E8379399A /* NotificationRule.swift */ = {isa = PBXBuildFile; fileRef = 9EB20E8A23130B1C3485D368 /* NotificationRule.swift */; };
+		4150B642116E1FB2F66F40DE /* SyncConfig.swift */ = {isa = PBXBuildFile; fileRef = 894C3931F354E3D16DEBC724 /* SyncConfig.swift */; };
+		C627DBEF39D9AE21C83B13CA /* SharedKeychainStore.swift */ = {isa = PBXBuildFile; fileRef = 5326B5ABEAEA1B9FCCC96E5E /* SharedKeychainStore.swift */; };
+		008C95C8E4519DAFCF15EA01 /* LANDiscoveryClient.swift */ = {isa = PBXBuildFile; fileRef = EDB0C69E9A82585A73765D54 /* LANDiscoveryClient.swift */; };
+		6AE79B3739D5EA5AE3154B04 /* SyncEngine.swift */ = {isa = PBXBuildFile; fileRef = F363E29C2964BFB0783C0F39 /* SyncEngine.swift */; };
+		4A99FBD1DDF08AB012956C18 /* VoltGridIntents.swift */ = {isa = PBXBuildFile; fileRef = 8811649041655F4C231E8E3E /* VoltGridIntents.swift */; };
+		E7BBE50C1D94451CAA88103F /* Theme.swift */ = {isa = PBXBuildFile; fileRef = 9F052F7C2835CF0035473766 /* Theme.swift */; };
+		C6B848856B147032566419CE /* HistoryStore.swift */ = {isa = PBXBuildFile; fileRef = 8E0794062947CB0C0F9BC2DB /* HistoryStore.swift */; };
+		5ACB9D6CD61B714FCDF05827 /* CoreBluetoothCollector.swift */ = {isa = PBXBuildFile; fileRef = 6810265A216941B6E7DD1539 /* CoreBluetoothCollector.swift */; };
+		CCA6108112DD7DF0DC5ACF28 /* NotificationEngine.swift */ = {isa = PBXBuildFile; fileRef = C7F88E2327FCFCB07481A1E8 /* NotificationEngine.swift */; };
+		3DBDAD77669373E1162B826F /* BatteryHubManager.swift */ = {isa = PBXBuildFile; fileRef = 2C7C088EA0738002F519380E /* BatteryHubManager.swift */; };
+		EFA8CE97B56A5D97E510FB84 /* DashboardView.swift */ = {isa = PBXBuildFile; fileRef = 76DFE56E9CBE936218D036BD /* DashboardView.swift */; };
+		C7210F3E3B195B50D35BCC1E /* DeviceDetailView.swift */ = {isa = PBXBuildFile; fileRef = DA30DCBFEE85D2A087A733B7 /* DeviceDetailView.swift */; };
+		9176767B8A998C356F3D1ED4 /* NotificationRulesView.swift */ = {isa = PBXBuildFile; fileRef = 0001F11BCF0DD82328FE7CEE /* NotificationRulesView.swift */; };
+		ED8702CE7A621697F7469090 /* AddDeviceView.swift */ = {isa = PBXBuildFile; fileRef = 0286B2749101408331F02B23 /* AddDeviceView.swift */; };
+		BC654AFF1686FAF063CA3945 /* SettingsView.swift */ = {isa = PBXBuildFile; fileRef = F4715B3AED93A1ED137CFA4A /* SettingsView.swift */; };
+		91A80441A9E993825D406D8B /* IOSBatteryCollector.swift */ = {isa = PBXBuildFile; fileRef = FE23BB5B7DF5EE9979BE855C /* IOSBatteryCollector.swift */; };
+		D1B602D12F05C1D2A4E0FD3C /* VoltGridIOSApp.swift */ = {isa = PBXBuildFile; fileRef = F68A32BE0C8E4E6C05138052 /* VoltGridIOSApp.swift */; };
+		3EC5E4E3B5668FCCDA2C24C0 /* BatteryDevice.swift */ = {isa = PBXBuildFile; fileRef = 222777AED2BEE7DFC7E0792E /* BatteryDevice.swift */; };
+		FB930FB95A27EBA3EB416054 /* NotificationRule.swift */ = {isa = PBXBuildFile; fileRef = 9EB20E8A23130B1C3485D368 /* NotificationRule.swift */; };
+		945984E77E78E53EC5ED6727 /* SyncConfig.swift */ = {isa = PBXBuildFile; fileRef = 894C3931F354E3D16DEBC724 /* SyncConfig.swift */; };
+		895873DACF097FAF15E60038 /* SharedKeychainStore.swift */ = {isa = PBXBuildFile; fileRef = 5326B5ABEAEA1B9FCCC96E5E /* SharedKeychainStore.swift */; };
+		71FC540B3A75500180F771E9 /* LANDiscoveryClient.swift */ = {isa = PBXBuildFile; fileRef = EDB0C69E9A82585A73765D54 /* LANDiscoveryClient.swift */; };
+		5A3C4E7CEB10DDEF11D3D2E9 /* SyncEngine.swift */ = {isa = PBXBuildFile; fileRef = F363E29C2964BFB0783C0F39 /* SyncEngine.swift */; };
+		AEB42E06FF724635D5A022EC /* VoltGridIntents.swift */ = {isa = PBXBuildFile; fileRef = 8811649041655F4C231E8E3E /* VoltGridIntents.swift */; };
+		252B63B60B05F1FE5D615036 /* Theme.swift */ = {isa = PBXBuildFile; fileRef = 9F052F7C2835CF0035473766 /* Theme.swift */; };
+		07F408B6F21CBA7809BC4181 /* HistoryStore.swift */ = {isa = PBXBuildFile; fileRef = 8E0794062947CB0C0F9BC2DB /* HistoryStore.swift */; };
+		EFD3B332FC0FA23938511F05 /* CoreBluetoothCollector.swift */ = {isa = PBXBuildFile; fileRef = 6810265A216941B6E7DD1539 /* CoreBluetoothCollector.swift */; };
+		64802B0FB3E082D6C4705A8F /* NotificationEngine.swift */ = {isa = PBXBuildFile; fileRef = C7F88E2327FCFCB07481A1E8 /* NotificationEngine.swift */; };
+		E5CCC9E6080078DE2475E43D /* BatteryHubManager.swift */ = {isa = PBXBuildFile; fileRef = 2C7C088EA0738002F519380E /* BatteryHubManager.swift */; };
+		98DB0FAC0CCFBB5A27F08465 /* DashboardView.swift */ = {isa = PBXBuildFile; fileRef = 76DFE56E9CBE936218D036BD /* DashboardView.swift */; };
+		EEA406AEA04D3A178E3E7ECB /* DeviceDetailView.swift */ = {isa = PBXBuildFile; fileRef = DA30DCBFEE85D2A087A733B7 /* DeviceDetailView.swift */; };
+		B88ACE935D85C5E66C71F549 /* NotificationRulesView.swift */ = {isa = PBXBuildFile; fileRef = 0001F11BCF0DD82328FE7CEE /* NotificationRulesView.swift */; };
+		3D0585D9663D088C1D31125B /* AddDeviceView.swift */ = {isa = PBXBuildFile; fileRef = 0286B2749101408331F02B23 /* AddDeviceView.swift */; };
+		05AA1A3A5085AA8C49A2C27A /* SettingsView.swift */ = {isa = PBXBuildFile; fileRef = F4715B3AED93A1ED137CFA4A /* SettingsView.swift */; };
+		5716CA11F4949C7F4C4A85CF /* IOSBatteryCollector.swift */ = {isa = PBXBuildFile; fileRef = FE23BB5B7DF5EE9979BE855C /* IOSBatteryCollector.swift */; };
+		2DB5E8F673160F76E03BE21A /* VoltGridIOSApp.swift */ = {isa = PBXBuildFile; fileRef = F68A32BE0C8E4E6C05138052 /* VoltGridIOSApp.swift */; };
+		8C335ED3329FC4D0112D871C /* BatteryDevice.swift */ = {isa = PBXBuildFile; fileRef = 222777AED2BEE7DFC7E0792E /* BatteryDevice.swift */; };
+		B0A27AB09CA5306B8AF71E60 /* NotificationRule.swift */ = {isa = PBXBuildFile; fileRef = 9EB20E8A23130B1C3485D368 /* NotificationRule.swift */; };
+		1C4192F27D6D04DC6AEDF90A /* SyncConfig.swift */ = {isa = PBXBuildFile; fileRef = 894C3931F354E3D16DEBC724 /* SyncConfig.swift */; };
+		02A6F4961C94A1D0D1AFBC3E /* SharedKeychainStore.swift */ = {isa = PBXBuildFile; fileRef = 5326B5ABEAEA1B9FCCC96E5E /* SharedKeychainStore.swift */; };
+		FC710ABD12D52082DA939ECD /* LANDiscoveryClient.swift */ = {isa = PBXBuildFile; fileRef = EDB0C69E9A82585A73765D54 /* LANDiscoveryClient.swift */; };
+		C6A9E64BB75471875D9FF32F /* SyncEngine.swift */ = {isa = PBXBuildFile; fileRef = F363E29C2964BFB0783C0F39 /* SyncEngine.swift */; };
+		35CB5C46A1BF47C1024AC78B /* VoltGridIntents.swift */ = {isa = PBXBuildFile; fileRef = 8811649041655F4C231E8E3E /* VoltGridIntents.swift */; };
+		A5AC2F4BD396C6AAEB3A8D4D /* Theme.swift */ = {isa = PBXBuildFile; fileRef = 9F052F7C2835CF0035473766 /* Theme.swift */; };
+		DDC050A29F3EF87858BAF5CA /* WidgetDataLoader.swift */ = {isa = PBXBuildFile; fileRef = 6966189F1CA0EB81303C7DC0 /* WidgetDataLoader.swift */; };
+		FF566A81CE212612A54173E2 /* VoltGridWidgets.swift */ = {isa = PBXBuildFile; fileRef = 41BE1AC03F422046EB2DF561 /* VoltGridWidgets.swift */; };
+		D30DD125252AB2534A0B250F /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = 3CDF8C891DF50A63BF5A0873 /* Assets.xcassets */; };
+		6F8616191EBD6B93E622CBA2 /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = 3CDF8C891DF50A63BF5A0873 /* Assets.xcassets */; };
+		198CBFFE0B01184E4980E797 /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = 3CDF8C891DF50A63BF5A0873 /* Assets.xcassets */; };
+		1776F8FE7E6ED973AC8C8590 /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = 3CDF8C891DF50A63BF5A0873 /* Assets.xcassets */; };
+		CDF3BEF305411DD1A0E2C44A /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = 3CDF8C891DF50A63BF5A0873 /* Assets.xcassets */; };
+		3D65E46A2F0942F7B5F6506A /* VoltGridWidgets-macOS */ = {isa = PBXBuildFile; fileRef = B41E4B261137555AC932D4CE /* VoltGridWidgets-macOS */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		91CD6B54F999D076924AA0B0 /* VoltGridWidgets-iOS */ = {isa = PBXBuildFile; fileRef = B20E11F4EBB249BFD36E6401 /* VoltGridWidgets-iOS */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3C6A3CEA62A9283703E35B27 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BADEB4A8F88F1A67AAFAD284;
+			proxyType = 1;
+			remoteGlobalIDString = B9CE66E7B7ABC0EA2145AE12;
+			remoteInfo = "VoltGridWidgets-macOS";
+		};
+		B20DECA43E941F891C76DD34 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BADEB4A8F88F1A67AAFAD284;
+			proxyType = 1;
+			remoteGlobalIDString = 5380D6B2AD50242221FB0ED5;
+			remoteInfo = "VoltGridWidgets-iOS";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CDD6F4FFDD99347498D305D5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3D65E46A2F0942F7B5F6506A,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A787ED30A5AF8DDB42517616 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				91CD6B54F999D076924AA0B0,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		3CDF8C891DF50A63BF5A0873 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "Shared/Assets.xcassets"; sourceTree = "<group>"; };
+		6810265A216941B6E7DD1539 /* CoreBluetoothCollector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CoreBluetoothCollector.swift"; path = "Shared/Collectors/CoreBluetoothCollector.swift"; sourceTree = "<group>"; };
+		FE23BB5B7DF5EE9979BE855C /* IOSBatteryCollector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "IOSBatteryCollector.swift"; path = "Shared/Collectors/IOSBatteryCollector.swift"; sourceTree = "<group>"; };
+		FE233A66D0B14C703CF76634 /* MacHIDCollector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MacHIDCollector.swift"; path = "Shared/Collectors/MacHIDCollector.swift"; sourceTree = "<group>"; };
+		A6EBEE4EF870D876625E7586 /* MacMobileDeviceCollector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MacMobileDeviceCollector.swift"; path = "Shared/Collectors/MacMobileDeviceCollector.swift"; sourceTree = "<group>"; };
+		DC87DC1E93E41E172E10F4D6 /* MacPowerCollector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MacPowerCollector.swift"; path = "Shared/Collectors/MacPowerCollector.swift"; sourceTree = "<group>"; };
+		69515E7F87F0FAD4CE86B64D /* MacSPBluetoothCollector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MacSPBluetoothCollector.swift"; path = "Shared/Collectors/MacSPBluetoothCollector.swift"; sourceTree = "<group>"; };
+		2C7C088EA0738002F519380E /* BatteryHubManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BatteryHubManager.swift"; path = "Shared/Engine/BatteryHubManager.swift"; sourceTree = "<group>"; };
+		C7F88E2327FCFCB07481A1E8 /* NotificationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotificationEngine.swift"; path = "Shared/Engine/NotificationEngine.swift"; sourceTree = "<group>"; };
+		8811649041655F4C231E8E3E /* VoltGridIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VoltGridIntents.swift"; path = "Shared/Intents/VoltGridIntents.swift"; sourceTree = "<group>"; };
+		222777AED2BEE7DFC7E0792E /* BatteryDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BatteryDevice.swift"; path = "Shared/Models/BatteryDevice.swift"; sourceTree = "<group>"; };
+		9EB20E8A23130B1C3485D368 /* NotificationRule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotificationRule.swift"; path = "Shared/Models/NotificationRule.swift"; sourceTree = "<group>"; };
+		894C3931F354E3D16DEBC724 /* SyncConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SyncConfig.swift"; path = "Shared/Models/SyncConfig.swift"; sourceTree = "<group>"; };
+		EDB0C69E9A82585A73765D54 /* LANDiscoveryClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LANDiscoveryClient.swift"; path = "Shared/Networking/LANDiscoveryClient.swift"; sourceTree = "<group>"; };
+		03AF479DB7B518911F0C25B0 /* LANHubServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LANHubServer.swift"; path = "Shared/Networking/LANHubServer.swift"; sourceTree = "<group>"; };
+		F363E29C2964BFB0783C0F39 /* SyncEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SyncEngine.swift"; path = "Shared/Networking/SyncEngine.swift"; sourceTree = "<group>"; };
+		8E0794062947CB0C0F9BC2DB /* HistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HistoryStore.swift"; path = "Shared/Storage/HistoryStore.swift"; sourceTree = "<group>"; };
+		5326B5ABEAEA1B9FCCC96E5E /* SharedKeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SharedKeychainStore.swift"; path = "Shared/Storage/SharedKeychainStore.swift"; sourceTree = "<group>"; };
+		0286B2749101408331F02B23 /* AddDeviceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AddDeviceView.swift"; path = "Shared/UI/AddDeviceView.swift"; sourceTree = "<group>"; };
+		76DFE56E9CBE936218D036BD /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardView.swift"; path = "Shared/UI/DashboardView.swift"; sourceTree = "<group>"; };
+		DA30DCBFEE85D2A087A733B7 /* DeviceDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DeviceDetailView.swift"; path = "Shared/UI/DeviceDetailView.swift"; sourceTree = "<group>"; };
+		0001F11BCF0DD82328FE7CEE /* NotificationRulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotificationRulesView.swift"; path = "Shared/UI/NotificationRulesView.swift"; sourceTree = "<group>"; };
+		F4715B3AED93A1ED137CFA4A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "Shared/UI/SettingsView.swift"; sourceTree = "<group>"; };
+		9F052F7C2835CF0035473766 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Theme.swift"; path = "Shared/UI/Theme.swift"; sourceTree = "<group>"; };
+		68D8029DA54B3B40BF3214C3 /* Info-iOS.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info-iOS.plist"; path = "Widgets/Info-iOS.plist"; sourceTree = "<group>"; };
+		420C208AA40DCEED43CF2651 /* Info-macOS.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info-macOS.plist"; path = "Widgets/Info-macOS.plist"; sourceTree = "<group>"; };
+		41BE1AC03F422046EB2DF561 /* VoltGridWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VoltGridWidgets.swift"; path = "Widgets/VoltGridWidgets.swift"; sourceTree = "<group>"; };
+		6966189F1CA0EB81303C7DC0 /* WidgetDataLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WidgetDataLoader.swift"; path = "Widgets/WidgetDataLoader.swift"; sourceTree = "<group>"; };
+		EB2DC3A6D10E85C687C76668 /* WidgetsIOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "WidgetsIOS.entitlements"; path = "Widgets/WidgetsIOS.entitlements"; sourceTree = "<group>"; };
+		5DFE4744680BCD8F72FFF3A4 /* WidgetsMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "WidgetsMac.entitlements"; path = "Widgets/WidgetsMac.entitlements"; sourceTree = "<group>"; };
+		50EA88137B6B1A5E8013193C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "iOS/Info.plist"; sourceTree = "<group>"; };
+		488A8C615C8E2FEC74E29F7C /* VoltGridIOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "VoltGridIOS.entitlements"; path = "iOS/VoltGridIOS.entitlements"; sourceTree = "<group>"; };
+		F68A32BE0C8E4E6C05138052 /* VoltGridIOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VoltGridIOSApp.swift"; path = "iOS/VoltGridIOSApp.swift"; sourceTree = "<group>"; };
+		805D3273C3F1645AA6ABA3F2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "macOS/Info.plist"; sourceTree = "<group>"; };
+		43A5010A33EA3509FC4E3546 /* MenuBarPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MenuBarPopoverView.swift"; path = "macOS/MenuBarPopoverView.swift"; sourceTree = "<group>"; };
+		29993CCA96F265CE76CD4D88 /* VoltGridMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "VoltGridMac.entitlements"; path = "macOS/VoltGridMac.entitlements"; sourceTree = "<group>"; };
+		27B19CA0F7C318B4A950C291 /* VoltGridMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VoltGridMacApp.swift"; path = "macOS/VoltGridMacApp.swift"; sourceTree = "<group>"; };
+		AADD146F96411B38FD7BCEBB /* VoltGrid.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "VoltGrid.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B41E4B261137555AC932D4CE /* VoltGridWidgetsMac.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "VoltGridWidgetsMac.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2F231E0B77117BD122214D15 /* VoltGrid-iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "VoltGrid-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3749282CAFCB67DC7537C87 /* VoltGrid-iOS-Lite.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "VoltGrid-iOS-Lite.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B20E11F4EBB249BFD36E6401 /* VoltGridWidgetsIOS.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "VoltGridWidgetsIOS.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7130B6CA5B61FE6DA46A776B = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		308DC7B735CD79FF7DB896C0 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		358A68D1B317E049B630E0A8 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		361EB527B0E5F4C3B078580E = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		E86FC8599251342837923A6F = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		44C7E229889FE9D1BB841A79 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				3CDF8C891DF50A63BF5A0873,
+			);
+			name = "Shared";
+			sourceTree = "<group>";
+		};
+		1C10672F37DD60CD467A9D88 /* Shared/Collectors */ = {
+			isa = PBXGroup;
+			children = (
+				6810265A216941B6E7DD1539,
+				FE23BB5B7DF5EE9979BE855C,
+				FE233A66D0B14C703CF76634,
+				A6EBEE4EF870D876625E7586,
+				DC87DC1E93E41E172E10F4D6,
+				69515E7F87F0FAD4CE86B64D,
+			);
+			name = "Shared/Collectors";
+			sourceTree = "<group>";
+		};
+		9164770D46A50C6DD60368DB /* Shared/Engine */ = {
+			isa = PBXGroup;
+			children = (
+				2C7C088EA0738002F519380E,
+				C7F88E2327FCFCB07481A1E8,
+			);
+			name = "Shared/Engine";
+			sourceTree = "<group>";
+		};
+		850899EAC0496102801C113B /* Shared/Intents */ = {
+			isa = PBXGroup;
+			children = (
+				8811649041655F4C231E8E3E,
+			);
+			name = "Shared/Intents";
+			sourceTree = "<group>";
+		};
+		8D2B5F8DBA7BD59AD4ECAD99 /* Shared/Models */ = {
+			isa = PBXGroup;
+			children = (
+				222777AED2BEE7DFC7E0792E,
+				9EB20E8A23130B1C3485D368,
+				894C3931F354E3D16DEBC724,
+			);
+			name = "Shared/Models";
+			sourceTree = "<group>";
+		};
+		267EE9A77D1123C3FEF7B954 /* Shared/Networking */ = {
+			isa = PBXGroup;
+			children = (
+				EDB0C69E9A82585A73765D54,
+				03AF479DB7B518911F0C25B0,
+				F363E29C2964BFB0783C0F39,
+			);
+			name = "Shared/Networking";
+			sourceTree = "<group>";
+		};
+		9E0484BBB0899195A8CA7673 /* Shared/Storage */ = {
+			isa = PBXGroup;
+			children = (
+				8E0794062947CB0C0F9BC2DB,
+				5326B5ABEAEA1B9FCCC96E5E,
+			);
+			name = "Shared/Storage";
+			sourceTree = "<group>";
+		};
+		AD84CF805B6F029CE2AA2BB9 /* Shared/UI */ = {
+			isa = PBXGroup;
+			children = (
+				0286B2749101408331F02B23,
+				76DFE56E9CBE936218D036BD,
+				DA30DCBFEE85D2A087A733B7,
+				0001F11BCF0DD82328FE7CEE,
+				F4715B3AED93A1ED137CFA4A,
+				9F052F7C2835CF0035473766,
+			);
+			name = "Shared/UI";
+			sourceTree = "<group>";
+		};
+		995970CB671B0CE5E9E49FB7 /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				68D8029DA54B3B40BF3214C3,
+				420C208AA40DCEED43CF2651,
+				41BE1AC03F422046EB2DF561,
+				6966189F1CA0EB81303C7DC0,
+				EB2DC3A6D10E85C687C76668,
+				5DFE4744680BCD8F72FFF3A4,
+			);
+			name = "Widgets";
+			sourceTree = "<group>";
+		};
+		DDA906E27266844BA76E3640 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				50EA88137B6B1A5E8013193C,
+				488A8C615C8E2FEC74E29F7C,
+				F68A32BE0C8E4E6C05138052,
+			);
+			name = "iOS";
+			sourceTree = "<group>";
+		};
+		8A63BD5E5F2CC61101852099 /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				805D3273C3F1645AA6ABA3F2,
+				43A5010A33EA3509FC4E3546,
+				29993CCA96F265CE76CD4D88,
+				27B19CA0F7C318B4A950C291,
+			);
+			name = "macOS";
+			sourceTree = "<group>";
+		};
+		5151B46607EBC8890D8DFCC2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AADD146F96411B38FD7BCEBB,
+				B41E4B261137555AC932D4CE,
+				2F231E0B77117BD122214D15,
+				A3749282CAFCB67DC7537C87,
+				B20E11F4EBB249BFD36E6401,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DF891E785808226D241F246E = {
+			isa = PBXGroup;
+			children = (
+				44C7E229889FE9D1BB841A79,
+				1C10672F37DD60CD467A9D88,
+				9164770D46A50C6DD60368DB,
+				850899EAC0496102801C113B,
+				8D2B5F8DBA7BD59AD4ECAD99,
+				267EE9A77D1123C3FEF7B954,
+				9E0484BBB0899195A8CA7673,
+				AD84CF805B6F029CE2AA2BB9,
+				995970CB671B0CE5E9E49FB7,
+				DDA906E27266844BA76E3640,
+				8A63BD5E5F2CC61101852099,
+				5151B46607EBC8890D8DFCC2,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E10704001871B0BF7997F91B = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8382CB6528718533E7F7D33D,
+				25CE4680FB3A26811853D718,
+				85BA1388472D0CF266B23D09,
+				AED1D50CA9ADB3880C414356,
+				B4EB31348D0174B494A9961D,
+				FA4732DCF034EBF6E3BB40EF,
+				EDB5B7218E84DAD34172EE85,
+				885B2797C59088CDC9D22D2D,
+				203ED11D0179B505A4AA18A3,
+				22087E70D4D17A42DC3E58E1,
+				C47AC1E0B461D7BDC11CEB70,
+				247405A69790E3CEDC27E332,
+				5D540BFD39E03CB1B7DC621E,
+				71909624946FC646BF5AA912,
+				4ADC7938924E211886351419,
+				ABFD3F43A6B7037AB3237E8D,
+				643B614387E5AF8F690C4178,
+				4FADBAD23B98EAC2DDCB296D,
+				AE7232F6BF13E1F025D565B7,
+				855DFF712B84E85C53C28483,
+				CFA67496CE38EBB56DD8D355,
+				7B45E57CF6F4CB01E9E082ED,
+				05657A15358C545855FA1099,
+				A2EDD1633B478C7E77D5BC98,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		234D8B516F885776E029E1AD = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				157F77998AF520935C57A7D6,
+				14B9802316B66DCC7D670271,
+				8514F08F2F1E1C2FCDF60766,
+				2CE4181B769068679B694CEA,
+				E28785D1F524B383CF9AE475,
+				26D55743FEAF4CBEC1724DD1,
+				C883DF3674C7FF0495CACF9C,
+				C57E1CBF6523FA4BA4C169C9,
+				CD729F4DD88139EE86BC917F,
+				6A4731D5EBE23EB243E75042,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		46345ECD20C95268B37AF4B8 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				66D71A93FFF54DB0F9778284,
+				69CCED7F0CE73E6E8379399A,
+				4150B642116E1FB2F66F40DE,
+				C627DBEF39D9AE21C83B13CA,
+				008C95C8E4519DAFCF15EA01,
+				6AE79B3739D5EA5AE3154B04,
+				4A99FBD1DDF08AB012956C18,
+				E7BBE50C1D94451CAA88103F,
+				C6B848856B147032566419CE,
+				5ACB9D6CD61B714FCDF05827,
+				CCA6108112DD7DF0DC5ACF28,
+				3DBDAD77669373E1162B826F,
+				EFA8CE97B56A5D97E510FB84,
+				C7210F3E3B195B50D35BCC1E,
+				9176767B8A998C356F3D1ED4,
+				ED8702CE7A621697F7469090,
+				BC654AFF1686FAF063CA3945,
+				91A80441A9E993825D406D8B,
+				D1B602D12F05C1D2A4E0FD3C,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1DA94676D36865D2F75BC278 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3EC5E4E3B5668FCCDA2C24C0,
+				FB930FB95A27EBA3EB416054,
+				945984E77E78E53EC5ED6727,
+				895873DACF097FAF15E60038,
+				71FC540B3A75500180F771E9,
+				5A3C4E7CEB10DDEF11D3D2E9,
+				AEB42E06FF724635D5A022EC,
+				252B63B60B05F1FE5D615036,
+				07F408B6F21CBA7809BC4181,
+				EFD3B332FC0FA23938511F05,
+				64802B0FB3E082D6C4705A8F,
+				E5CCC9E6080078DE2475E43D,
+				98DB0FAC0CCFBB5A27F08465,
+				EEA406AEA04D3A178E3E7ECB,
+				B88ACE935D85C5E66C71F549,
+				3D0585D9663D088C1D31125B,
+				05AA1A3A5085AA8C49A2C27A,
+				5716CA11F4949C7F4C4A85CF,
+				2DB5E8F673160F76E03BE21A,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C218772347910F901B56F267 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8C335ED3329FC4D0112D871C,
+				B0A27AB09CA5306B8AF71E60,
+				1C4192F27D6D04DC6AEDF90A,
+				02A6F4961C94A1D0D1AFBC3E,
+				FC710ABD12D52082DA939ECD,
+				C6A9E64BB75471875D9FF32F,
+				35CB5C46A1BF47C1024AC78B,
+				A5AC2F4BD396C6AAEB3A8D4D,
+				DDC050A29F3EF87858BAF5CA,
+				FF566A81CE212612A54173E2,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1274A055C94656DAF2216456 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D30DD125252AB2534A0B250F,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		23485A8EBD34EC2BD8ED940C = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F8616191EBD6B93E622CBA2,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		56998602A53650A672AA8421 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				198CBFFE0B01184E4980E797,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FE69DBC2EA9166D8EA485D8D = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1776F8FE7E6ED973AC8C8590,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7745E2E6E620F343C3F15564 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CDF3BEF305411DD1A0E2C44A,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		05B69E2F0DC28B6966FE7153 = {
+			isa = PBXTargetDependency;
+			target = B9CE66E7B7ABC0EA2145AE12;
+			targetProxy = 3C6A3CEA62A9283703E35B27;
+		};
+		47F4F75AA38143E3F9C81129 = {
+			isa = PBXTargetDependency;
+			target = 5380D6B2AD50242221FB0ED5;
+			targetProxy = B20DECA43E941F891C76DD34;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		6A7A9C00E9D82F8B527AF6B5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = "NO";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "AccentColor";
+				CLANG_ENABLE_MODULES = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				CODE_SIGN_STYLE = "Automatic";
+				CURRENT_PROJECT_VERSION = "1";
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = "NO";
+				MARKETING_VERSION = "1.0.0";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = "minimal";
+				SWIFT_VERSION = "5.0";
+			};
+			name = Debug;
+		};
+		01172647D9872636A9E33D38 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = "NO";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "AccentColor";
+				CLANG_ENABLE_MODULES = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				CODE_SIGN_STYLE = "Automatic";
+				CURRENT_PROJECT_VERSION = "1";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = "NO";
+				MARKETING_VERSION = "1.0.0";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = "minimal";
+				SWIFT_VERSION = "5.0";
+			};
+			name = Release;
+		};
+		679A2030A3F1CA27B4289E2A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				CODE_SIGN_ENTITLEMENTS = "macOS/VoltGridMac.entitlements";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = "Manual";
+				COMBINE_HIDPI_IMAGES = "YES";
+				ENABLE_HARDENED_RUNTIME = "NO";
+				INFOPLIST_FILE = "macOS/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
+				MACOSX_DEPLOYMENT_TARGET = "14.0";
+				OTHER_LDFLAGS = ("-lsqlite3");
+				PRODUCT_BUNDLE_IDENTIFIER = "com.voltgrid.mac";
+				PRODUCT_NAME = "VoltGrid";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = "macosx";
+			};
+			name = Debug;
+		};
+		0154D2B119F0B0B18EB8732B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				CODE_SIGN_ENTITLEMENTS = "macOS/VoltGridMac.entitlements";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = "Manual";
+				COMBINE_HIDPI_IMAGES = "YES";
+				ENABLE_HARDENED_RUNTIME = "NO";
+				INFOPLIST_FILE = "macOS/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
+				MACOSX_DEPLOYMENT_TARGET = "14.0";
+				OTHER_LDFLAGS = ("-lsqlite3");
+				PRODUCT_BUNDLE_IDENTIFIER = "com.voltgrid.mac";
+				PRODUCT_NAME = "VoltGrid";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = "macosx";
+			};
+			name = Release;
+		};
+		7F51367155A2F31F5137C8AC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = "YES";
+				CODE_SIGN_ENTITLEMENTS = "Widgets/WidgetsMac.entitlements";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = "Manual";
+				INFOPLIST_FILE = "Widgets/Info-macOS.plist";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@executable_path/../../../../Frameworks");
+				MACOSX_DEPLOYMENT_TARGET = "14.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.voltgrid.mac.widgets";
+				PRODUCT_NAME = "VoltGridWidgetsMac";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = "macosx";
+				SKIP_INSTALL = "YES";
+			};
+			name = Debug;
+		};
+		60A78C36A1E297E99BB0C98B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = "YES";
+				CODE_SIGN_ENTITLEMENTS = "Widgets/WidgetsMac.entitlements";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = "Manual";
+				INFOPLIST_FILE = "Widgets/Info-macOS.plist";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@executable_path/../../../../Frameworks");
+				MACOSX_DEPLOYMENT_TARGET = "14.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.voltgrid.mac.widgets";
+				PRODUCT_NAME = "VoltGridWidgetsMac";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = "macosx";
+				SKIP_INSTALL = "YES";
+			};
+			name = Release;
+		};
+		7650BED8544430426B6758BA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				CODE_SIGN_ENTITLEMENTS = "iOS/VoltGridIOS.entitlements";
+				INFOPLIST_FILE = "iOS/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				OTHER_LDFLAGS = ("-lsqlite3");
+				PRODUCT_BUNDLE_IDENTIFIER = "com.voltgrid.ios";
+				PRODUCT_NAME = "VoltGrid-iOS";
+				SDKROOT = "iphoneos";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9DDB2E08B04A3E1F7948DBBC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				CODE_SIGN_ENTITLEMENTS = "iOS/VoltGridIOS.entitlements";
+				INFOPLIST_FILE = "iOS/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				OTHER_LDFLAGS = ("-lsqlite3");
+				PRODUCT_BUNDLE_IDENTIFIER = "com.voltgrid.ios";
+				PRODUCT_NAME = "VoltGrid-iOS";
+				SDKROOT = "iphoneos";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		769EE77778338070DBADFCF6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				CODE_SIGN_ENTITLEMENTS = "iOS/VoltGridIOS.entitlements";
+				INFOPLIST_FILE = "iOS/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				OTHER_LDFLAGS = ("-lsqlite3");
+				PRODUCT_BUNDLE_IDENTIFIER = "com.voltgrid.ios";
+				PRODUCT_NAME = "VoltGrid-iOS-Lite";
+				SDKROOT = "iphoneos";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		70D71EFFB8D2B1A46A57B933 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				CODE_SIGN_ENTITLEMENTS = "iOS/VoltGridIOS.entitlements";
+				INFOPLIST_FILE = "iOS/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				OTHER_LDFLAGS = ("-lsqlite3");
+				PRODUCT_BUNDLE_IDENTIFIER = "com.voltgrid.ios";
+				PRODUCT_NAME = "VoltGrid-iOS-Lite";
+				SDKROOT = "iphoneos";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		2250E0076C4E9391B276CE3E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = "YES";
+				CODE_SIGN_ENTITLEMENTS = "Widgets/WidgetsIOS.entitlements";
+				INFOPLIST_FILE = "Widgets/Info-iOS.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = "com.voltgrid.ios.widgets";
+				PRODUCT_NAME = "VoltGridWidgetsIOS";
+				SDKROOT = "iphoneos";
+				SKIP_INSTALL = "YES";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		35E831F040B57EF31D089FBF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = "YES";
+				CODE_SIGN_ENTITLEMENTS = "Widgets/WidgetsIOS.entitlements";
+				INFOPLIST_FILE = "Widgets/Info-iOS.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = "com.voltgrid.ios.widgets";
+				PRODUCT_NAME = "VoltGridWidgetsIOS";
+				SDKROOT = "iphoneos";
+				SKIP_INSTALL = "YES";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B0D3B7D22269663DD77FCD84 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6A7A9C00E9D82F8B527AF6B5,
+				01172647D9872636A9E33D38,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D04B043A0C4FC79439B386D7 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				679A2030A3F1CA27B4289E2A,
+				0154D2B119F0B0B18EB8732B,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9DF9049DA07137D9C633DF17 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7F51367155A2F31F5137C8AC,
+				60A78C36A1E297E99BB0C98B,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0D87B7BE2CD9F3FCC58D5197 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7650BED8544430426B6758BA,
+				9DDB2E08B04A3E1F7948DBBC,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FB3E367A839CF8A9F41A8E73 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				769EE77778338070DBADFCF6,
+				70D71EFFB8D2B1A46A57B933,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B67B6FED1EAAFA26628BF6B8 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2250E0076C4E9391B276CE3E,
+				35E831F040B57EF31D089FBF,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin PBXNativeTarget section */
+		2513216288302D0658AE92AD /* VoltGrid-macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D04B043A0C4FC79439B386D7;
+			buildPhases = (
+				E10704001871B0BF7997F91B,
+				7130B6CA5B61FE6DA46A776B,
+				1274A055C94656DAF2216456,
+				CDD6F4FFDD99347498D305D5,
+			);
+			buildRules = ();
+			dependencies = (
+				05B69E2F0DC28B6966FE7153
+			);
+			name = "VoltGrid-macOS";
+			productName = "VoltGrid";
+			productReference = AADD146F96411B38FD7BCEBB;
+			productType = "com.apple.product-type.application";
+		};
+		B9CE66E7B7ABC0EA2145AE12 /* VoltGridWidgets-macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9DF9049DA07137D9C633DF17;
+			buildPhases = (
+				234D8B516F885776E029E1AD,
+				308DC7B735CD79FF7DB896C0,
+				23485A8EBD34EC2BD8ED940C,
+			);
+			buildRules = ();
+			dependencies = (
+				
+			);
+			name = "VoltGridWidgets-macOS";
+			productName = "VoltGridWidgetsMac";
+			productReference = B41E4B261137555AC932D4CE;
+			productType = "com.apple.product-type.app-extension";
+		};
+		93FE39D3A696EBB20A39E029 /* VoltGrid-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0D87B7BE2CD9F3FCC58D5197;
+			buildPhases = (
+				46345ECD20C95268B37AF4B8,
+				358A68D1B317E049B630E0A8,
+				56998602A53650A672AA8421,
+				A787ED30A5AF8DDB42517616,
+			);
+			buildRules = ();
+			dependencies = (
+				47F4F75AA38143E3F9C81129
+			);
+			name = "VoltGrid-iOS";
+			productName = "VoltGrid-iOS";
+			productReference = 2F231E0B77117BD122214D15;
+			productType = "com.apple.product-type.application";
+		};
+		3BB8E525B19BF3594DA90305 /* VoltGrid-iOS-Lite */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FB3E367A839CF8A9F41A8E73;
+			buildPhases = (
+				1DA94676D36865D2F75BC278,
+				361EB527B0E5F4C3B078580E,
+				FE69DBC2EA9166D8EA485D8D,
+			);
+			buildRules = ();
+			dependencies = (
+				
+			);
+			name = "VoltGrid-iOS-Lite";
+			productName = "VoltGrid-iOS-Lite";
+			productReference = A3749282CAFCB67DC7537C87;
+			productType = "com.apple.product-type.application";
+		};
+		5380D6B2AD50242221FB0ED5 /* VoltGridWidgets-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B67B6FED1EAAFA26628BF6B8;
+			buildPhases = (
+				C218772347910F901B56F267,
+				E86FC8599251342837923A6F,
+				7745E2E6E620F343C3F15564,
+			);
+			buildRules = ();
+			dependencies = (
+				
+			);
+			name = "VoltGridWidgets-iOS";
+			productName = "VoltGridWidgetsIOS";
+			productReference = B20E11F4EBB249BFD36E6401;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BADEB4A8F88F1A67AAFAD284 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					2513216288302D0658AE92AD = { ProvisioningStyle = Automatic; };
+					B9CE66E7B7ABC0EA2145AE12 = { ProvisioningStyle = Automatic; };
+					93FE39D3A696EBB20A39E029 = { ProvisioningStyle = Automatic; };
+					3BB8E525B19BF3594DA90305 = { ProvisioningStyle = Automatic; };
+					5380D6B2AD50242221FB0ED5 = { ProvisioningStyle = Automatic; };
+				};
+			};
+			buildConfigurationList = B0D3B7D22269663DD77FCD84;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = ("zh-Hans", en, Base);
+			mainGroup = DF891E785808226D241F246E;
+			productRefGroup = 5151B46607EBC8890D8DFCC2;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2513216288302D0658AE92AD,
+				B9CE66E7B7ABC0EA2145AE12,
+				93FE39D3A696EBB20A39E029,
+				3BB8E525B19BF3594DA90305,
+				5380D6B2AD50242221FB0ED5,
+			);
+		};
+/* End PBXProject section */
+	};
+	rootObject = BADEB4A8F88F1A67AAFAD284;
+}

@@ -1,0 +1,28 @@
+# Build & Xcode artifacts
+build/
+DerivedData/
+*.xcarchive
+*.ipa
+*.app
+*.dSYM.zip
+*.dSYM
+
+# Xcode user-specific state (contains local macOS username & window layout)
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad
+.swiftpm/
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Signing & Secrets
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
