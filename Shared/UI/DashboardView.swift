@@ -292,6 +292,11 @@ public struct DeviceCardView: View {
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
                         }
+                        if device.isStale {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                                .font(.caption2)
+                                .foregroundStyle(.orange)
+                        }
                         Text(device.relativeUpdateText)
                             .font(.caption2)
                             .foregroundStyle(device.isStale ? .orange : .secondary)
@@ -340,6 +345,6 @@ public struct DeviceCardView: View {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .stroke(device.isHidden ? Color.orange.opacity(0.4) : Color.primary.opacity(0.06), lineWidth: 1)
         )
-        .opacity(device.isHidden ? 0.65 : 1.0)
+        .opacity(device.isHidden ? 0.65 : (device.isStale ? 0.78 : 1.0))
     }
 }

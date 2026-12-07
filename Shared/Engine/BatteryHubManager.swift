@@ -516,7 +516,7 @@ public final class BatteryHubManager {
             .map { d in
                 let ap = d.airPods.map { "\($0.leftLevel != nil),\($0.rightLevel != nil),\($0.caseLevel != nil),\($0.anyCharging)" } ?? ""
                 let lowBucket = d.batteryLevel <= 10 ? 2 : (d.batteryLevel <= 20 ? 1 : 0)
-                return "\(d.id):\(d.displayName):\(d.isCharging):\(d.isPluggedIn):\(d.isLowPowerMode):\(d.symbolName):\(lowBucket):\(ap)"
+                return "\(d.id):\(d.displayName):\(d.isCharging):\(d.isPluggedIn):\(d.isLowPowerMode):\(d.isStale):\(d.symbolName):\(lowBucket):\(ap)"
             }
             .joined(separator: "|")
     }

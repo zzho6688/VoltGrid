@@ -256,7 +256,8 @@ public struct BatteryDevice: Codable, Identifiable, Equatable, Hashable {
     }
 
     public var isStale: Bool {
-        Date().timeIntervalSince(lastUpdated) > 3600 * 2
+        guard source != .manual else { return false }
+        return Date().timeIntervalSince(lastUpdated) > 15 * 60
     }
 
     public var relativeUpdateText: String {

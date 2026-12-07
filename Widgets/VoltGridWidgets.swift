@@ -73,9 +73,16 @@ private struct GlassBatteryRingCell: View {
             }
             .frame(width: ringSize, height: ringSize)
 
-            Text(item.batteryLevel >= 0 ? "\(item.clampedLevel)%" : "--")
-                .font(.system(size: ringSize >= 56 ? 13.5 : 11, weight: .regular).monospacedDigit())
-                .foregroundStyle(.primary)
+            HStack(spacing: 2.5) {
+                if item.isStale {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .font(.system(size: ringSize >= 56 ? 9 : 8))
+                        .foregroundStyle(.orange)
+                }
+                Text(item.batteryLevel >= 0 ? "\(item.clampedLevel)%" : "--")
+                    .font(.system(size: ringSize >= 56 ? 13.5 : 11, weight: .regular).monospacedDigit())
+                    .foregroundStyle(.primary)
+            }
 
             if showName {
                 HStack(spacing: 3) {
@@ -91,6 +98,7 @@ private struct GlassBatteryRingCell: View {
                 }
             }
         }
+        .opacity(item.isStale ? 0.65 : 1.0)
         .frame(maxWidth: .infinity)
     }
 }
@@ -383,6 +391,11 @@ struct DenseWidgetView: View {
                         .font(.system(size: family == .systemSmall ? 9 : 10, weight: .regular))
                         .foregroundStyle(.primary.opacity(0.85))
                 }
+                if item.isStale {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .font(.system(size: family == .systemSmall ? 8.5 : 9.5))
+                        .foregroundStyle(.orange)
+                }
             }
 
             Spacer(minLength: 6)
@@ -399,6 +412,7 @@ struct DenseWidgetView: View {
                 )
             }
         }
+        .opacity(item.isStale ? 0.62 : 1.0)
         .padding(.horizontal, horizontalInset)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -538,6 +552,15 @@ struct FocusWidgetView: View {
                         Text(String(format: "%+.1fW · 健康 %.0f%%", w, dev.health?.healthPercent ?? 100))
                             .font(.caption2.monospacedDigit())
                             .foregroundStyle(.secondary)
+                    } else if dev.isStale {
+                        HStack(spacing: 3) {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                                .font(.caption2)
+                                .foregroundStyle(.orange)
+                            Text("离线 · \(dev.relativeUpdateText)")
+                                .font(.caption2)
+                                .foregroundStyle(.orange)
+                        }
                     } else {
                         Text(dev.relativeUpdateText)
                             .font(.caption2)
@@ -571,6 +594,15 @@ struct FocusWidgetView: View {
                             }
                             .font(.caption2.monospacedDigit())
                             .foregroundStyle(.secondary)
+                        } else if dev.isStale {
+                            HStack(spacing: 4) {
+                                Image(systemName: "exclamationmark.triangle.fill")
+                                    .font(.caption2)
+                                    .foregroundStyle(.orange)
+                                Text("更新于 \(dev.relativeUpdateText)（可能离线）")
+                                    .font(.caption2)
+                                    .foregroundStyle(.orange)
+                            }
                         } else {
                             Text("更新于 \(dev.relativeUpdateText)")
                                 .font(.caption2)

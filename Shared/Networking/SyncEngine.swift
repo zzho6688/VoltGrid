@@ -110,10 +110,32 @@ public final class SyncEngine {
     }
 
     private static func mergePair(existing: BatteryDevice, incoming: BatteryDevice) -> BatteryDevice {
-        // If an authoritative 1% USB/Wi-Fi/localIOS reading arrived within 60s, don't let coarse BLE GATT overwrite it
-        if incoming.source == .coreBluetoothBLE && isAuthoritativeIOSSource(existing.source),
-           abs(incoming.lastUpdated.timeIntervalSince(existing.lastUpdated)) < 60 {
-            return existing
+        // Protect authoritative iOS readings (Shortcuts / Wi-Fi / USB / localIOS / Cloud) from coarse BLE GATT overwrites.
+        let authSide: BatteryDevice? = isAuthoritativeIOSSource(existing.source) ? existing : (isAuthoritativeIOSSource(incoming.source) ? incoming : nil)
+        let bleSide: BatteryDevice? = (incoming.source == .coreBluetoothBLE) ? incoming : ((existing.source == .coreBluetoothBLE) ? existing : nil)
+        if let auth = authSide, let ble = bleSide {
+            let gap = ble.lastUpdated.timeIntervalSince(auth.lastUpdated)
+            if abs(gap) < 60 {
+                return auth
+            }
+            // When Shortcuts (.lanBonjour) reported charging/plugged-in, let newer BLE GATT update batteryLevel
+            // while preserving charging state unless the battery clearly dropped (>= 4%) while unplugged away from Wi-Fi.
+            if auth.source == .lanBonjour && (auth.isCharging || auth.isPluggedIn) &&
+               gap >= 0 && ble.batteryLevel >= auth.batteryLevel - 3 {
+                var updated = auth
+                updated.batteryLevel = ble.batteryLevel
+                updated.lastUpdated = ble.lastUpdated
+                if ble.batteryLevel > auth.batteryLevel {
+                    updated.lastChargedDate = ble.lastUpdated
+                }
+                updated.customName = existing.customName ?? incoming.customName
+                updated.isPinned = existing.isPinned || incoming.isPinned
+                updated.isHidden = existing.isHidden
+                updated.sortOrder = min(existing.sortOrder, incoming.sortOrder)
+                updated.historyEnabled = existing.historyEnabled
+                updated.id = canonicalDeviceID(existing.id, incoming.id)
+                return updated
+            }
         }
 
         let incomingIsNewer = incoming.lastUpdated >= existing.lastUpdated

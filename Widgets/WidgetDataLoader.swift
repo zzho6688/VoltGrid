@@ -16,6 +16,7 @@ public struct WidgetBatteryItem: Identifiable, Equatable {
     public let isLowPowerMode: Bool
     public let symbolName: String
     public let subtitle: String?
+    public let isStale: Bool
 
     public init(
         id: String,
@@ -25,7 +26,8 @@ public struct WidgetBatteryItem: Identifiable, Equatable {
         isCharging: Bool,
         isLowPowerMode: Bool,
         symbolName: String,
-        subtitle: String? = nil
+        subtitle: String? = nil,
+        isStale: Bool = false
     ) {
         self.id = id
         self.name = name
@@ -35,6 +37,7 @@ public struct WidgetBatteryItem: Identifiable, Equatable {
         self.isLowPowerMode = isLowPowerMode
         self.symbolName = symbolName
         self.subtitle = subtitle
+        self.isStale = isStale
     }
 
     public var clampedLevel: Int { min(max(batteryLevel, 0), 100) }
@@ -166,7 +169,8 @@ public struct VoltGridWidgetEntry: TimelineEntry {
                 isCharging: dev.isCharging,
                 isLowPowerMode: dev.isLowPowerMode,
                 symbolName: dev.symbolName,
-                subtitle: dev.source.label
+                subtitle: dev.source.label,
+                isStale: dev.isStale
             ))
         }
         return out
