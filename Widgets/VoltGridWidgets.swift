@@ -404,6 +404,7 @@ struct DenseWidgetView: View {
                 Text(item.batteryLevel >= 0 ? "\(item.clampedLevel)%" : "--")
                     .font(.system(size: family == .systemSmall ? 10.5 : 11, weight: .regular).monospacedDigit())
                     .foregroundStyle(.primary.opacity(0.82))
+                    .fixedSize(horizontal: true, vertical: false)
 
                 AppleBatteryGlyphView(
                     level: item.batteryLevel,
